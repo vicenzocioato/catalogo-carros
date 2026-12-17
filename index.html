@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vértice Motors | Catálogo de veículos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f4f2;--card:#fff;--ink:#16161a;--mut:#767680;--line:#e6e6e2;--acc:#e8480c;--acc2:#fde9e0;--dark:#17171b}
+*{box-sizing:border-box;margin:0}
+body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;font-size:22px;letter-spacing:-.5px}.logo b{color:var(--acc)}
+nav a{margin-left:44px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}
+nav a:hover{color:var(--acc)}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:#c93b05}
+.btn.dark{background:var(--dark)}.btn.ghost{background:var(--acc2);color:var(--acc)}
+.hero{background:linear-gradient(90deg,rgba(15,12,10,.92) 30%,rgba(15,12,10,.35)),url(https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=70) center/cover;color:#fff;padding:120px 0 110px}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-2px;max-width:640px}
+.hero p{max-width:480px;margin:28px 0 44px;color:#d4d0cc;font-size:18px}
+.cta{display:flex;gap:16px;flex-wrap:wrap}.cta .btn{padding:14px 26px}
+.btn.out{background:transparent;border:1px solid rgba(255,255,255,.5)}.btn.out:hover{background:rgba(255,255,255,.12)}
+.stats{display:flex;gap:56px;margin-top:72px;flex-wrap:wrap}
+.stats b{font-size:32px;color:var(--acc);display:block;line-height:1}.stats span{color:#bdb8b3;font-size:14px}
+main.wrap{display:grid;grid-template-columns:300px 1fr;gap:36px;padding:80px 20px 110px}
+aside{background:var(--card);border-radius:14px;padding:4px 24px 24px;align-self:start;position:sticky;top:84px}
+.fg{padding:24px 0;border-bottom:1px solid var(--line)}.fg:last-of-type{border:0}
+.fg h3{font-size:15px;font-weight:600;margin-bottom:14px}
+.fg select,.fg input[type=search]{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fafaf9}
+.fg input[type=search]{width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--line);background:#fafaf9;border-radius:99px;padding:8px 18px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.pv{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}.pv b{color:var(--ink)}
+.found{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;gap:12px;flex-wrap:wrap}
+.top h2{font-size:26px;letter-spacing:-.5px}.top select{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px}
+.card{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid transparent;transition:box-shadow .2s,border-color .2s}
+.card:hover{border-color:var(--line);box-shadow:0 8px 24px rgba(0,0,0,.07)}
+.ph{position:relative;aspect-ratio:3/2;background:#2a2a30}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;left:12px;top:12px;background:var(--dark);color:#fff;font-size:12px;padding:4px 10px;border-radius:99px}
+.tag.new{background:var(--acc)}
+.fav{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:18px;line-height:1;color:var(--mut)}
+.fav.on{color:var(--acc)}
+.cb{padding:20px}.cb h4{font-size:18px;font-weight:600}.cb .yr{color:var(--mut);font-size:14px}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:18px 0 22px;font-size:14px;color:var(--mut)}.spec b{color:var(--ink);font-weight:500}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:10px}.pr strong{font-size:22px;letter-spacing:-.5px}
+.pr .btn{padding:9px 14px;font-size:14px}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;background:var(--card);border-radius:14px;color:var(--mut)}
+.dim{background:var(--dark);color:#fff;padding:100px 0}
+.dim .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px}
+.dim h3{font-size:30px;letter-spacing:-1px;grid-column:1/-1}.dim h3+p{grid-column:1/-1;color:#aaa;margin-top:-22px;margin-bottom:16px;max-width:520px}
+.dim div div b{display:block;font-size:18px;margin-bottom:10px}.dim div div span{color:#a8a8ae;font-size:15px}
+footer{padding:48px 0;color:var(--mut);font-size:14px;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(10,10,12,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.open{display:flex}
+.mbox{background:#fff;border-radius:16px;max-width:760px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1.1fr 1fr}
+.mbox img{width:100%;height:100%;object-fit:cover;min-height:240px;display:block}
+.mi{padding:32px;position:relative}.mi h3{font-size:26px;letter-spacing:-.5px}
+.mi dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:16px 0;font-size:15px}.mi dt{color:var(--mut)}
+.mi .x{position:absolute;right:14px;top:12px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+@media(max-width:860px){.hero{padding:80px 0 70px}main.wrap{padding:48px 20px 70px}.dim{padding:64px 0}main.wrap{grid-template-columns:1fr}aside{position:static}nav{display:none}.mbox{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="logo">Vértice<b>.</b>Motors</div>
+  <nav><a href="#catalogo">Catálogo</a><a href="#diferenciais">Diferenciais</a><a href="#contato">Contato</a></nav>
+  <a class="btn dark" href="#catalogo">Ver estoque</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Encontre o carro certo para a sua próxima estrada.</h1>
+  <p>Seminovos revisados e zero-quilômetro das melhores marcas, com preço claro e procedência garantida.</p>
+  <div class="cta"><a class="btn" href="#catalogo">Ver catálogo</a><a class="btn out" href="#diferenciais">Por que comprar aqui</a></div>
+  <div class="stats"><div><b>12</b><span>veículos em estoque</span></div><div><b>100%</b><span>com laudo cautelar</span></div><div><b>7 dias</b><span>de garantia de troca</span></div></div>
+</div></section>
+
+<main class="wrap" id="catalogo">
+  <aside aria-label="Filtros">
+    <div class="fg"><h3>Buscar</h3><input id="fQ" type="search" placeholder="Marca ou modelo" aria-label="Buscar veículo"></div>
+    <div class="fg"><h3>Marca</h3><select id="fBrand"></select></div>
+    <div class="fg"><h3>Condição</h3><div class="chips" data-f="cond"></div></div>
+    <div class="fg"><h3>Preço até</h3>
+      <input type="range" id="fPrice" min="40000" max="400000" step="5000" value="400000">
+      <div class="pv"><span>R$ 40 mil</span><b id="pvOut"></b></div></div>
+    <div class="fg"><h3>Combustível</h3><div class="chips" data-f="fuel"></div></div>
+    <div class="fg"><h3>Câmbio</h3><div class="chips" data-f="gear"></div></div>
+    <div class="found"><span><b id="cnt">0</b> encontrados</span><button class="btn ghost" id="clear">Limpar</button></div>
+  </aside>
+  <section>
+    <div class="top"><h2>Catálogo</h2>
+      <select id="sort" aria-label="Ordenar"><option value="rec">Mais recentes</option><option value="pa">Menor preço</option><option value="pd">Maior preço</option><option value="km">Menor quilometragem</option></select></div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<section class="dim" id="diferenciais"><div class="wrap">
+  <h3>Comprar com segurança é o nosso padrão</h3>
+  <p>Cada veículo passa por inspeção de 120 itens antes de entrar no catálogo.</p>
+  <div><b>Laudo cautelar</b><span>Histórico completo de sinistros, leilão e procedência.</span></div>
+  <div><b>Preço transparente</b><span>O valor anunciado é o valor final, sem taxas escondidas.</span></div>
+  <div><b>Aceitamos seu usado</b><span>Avaliação rápida do seu carro na troca.</span></div>
+  <div><b>Financiamento</b><span>Simulação com os principais bancos na loja.</span></div>
+</div></section>
+
+<footer id="contato"><div class="wrap">Vértice Motors · Av. Exemplo, 1000 · (00) 0000-0000 · Site de demonstração: o catálogo é apenas ilustrativo e não realiza vendas.</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+
+<script>
+const IDS=["1494976388531-d1058494cdd8", "1503376780353-7e6692767b70", "1492144534655-ae79c964c9d7", "1503736334956-4c8f8e92946d", "1552519507-da3b142c6e3d", "1583121274602-3e2820c69888"];
+const IMG=n=>`https://images.unsplash.com/photo-${IDS[n%6]}?auto=format&fit=crop&w=640&h=430&q=70`;
+const cars=[
+["Ford","Ranger Limited",2021,"Seminovo",9000,"Diesel","Automático","4.0",229900,"Curitiba"],
+["Honda","CR-V Touring",2019,"Seminovo",42000,"Flex","Automático","2.0",149900,"Porto Alegre"],
+["Audi","TT Coupé",2014,"Seminovo",49000,"Gasolina","Automático","2.0 TFSI",189900,"São Paulo"],
+["Ford","Mustang GT",2016,"Seminovo",22000,"Gasolina","Automático","5.0 V8",329900,"São Paulo"],
+["BMW","X7 xDrive40i",2023,"Novo",0,"Gasolina","Automático","3.0 Turbo",899900,"São Paulo"],
+["Chevrolet","Camaro SS",2020,"Seminovo",18000,"Gasolina","Automático","6.2 V8",389900,"Campinas"],
+["Toyota","Hilux SRX",2024,"Novo",0,"Diesel","Automático","2.8",329900,"Porto Alegre"],
+["Mercedes-Benz","Classe E 300",2019,"Seminovo",51000,"Gasolina","Automático","2.0 Turbo",279900,"Curitiba"],
+["Volkswagen","Golf GTI",2022,"Seminovo",15000,"Gasolina","Automático","2.0 TSI",219900,"Florianópolis"],
+["Jeep","Compass Longitude",2023,"Novo",0,"Flex","Automático","1.3 Turbo",189900,"Porto Alegre"],
+["Fiat","Argo Drive",2022,"Seminovo",28000,"Flex","Manual","1.0",64900,"Caxias do Sul"],
+["Renault","Duster Iconic",2021,"Seminovo",36000,"Flex","Manual","1.6",84900,"Florianópolis"]
+].map((a,i)=>({id:i,brand:a[0],model:a[1],year:a[2],cond:a[3],km:a[4],fuel:a[5],gear:a[6],eng:a[7],price:a[8],city:a[9],img:IMG(i)}));
+
+const $=s=>document.querySelector(s),R=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const st={q:'',brand:'',cond:'',fuel:'',gear:'',max:400000,sort:'rec',fav:new Set()};
+const uniq=k=>[...new Set(cars.map(c=>c[k]))].sort();
+
+$('#fBrand').innerHTML='<option value="">Todas as marcas</option>'+uniq('brand').map(b=>`<option>${b}</option>`).join('');
+document.querySelectorAll('.chips').forEach(el=>{
+  const f=el.dataset.f;
+  el.innerHTML=['Todos',...uniq(f)].map((v,i)=>`<button class="chip${i?'':' on'}" data-v="${i?v:''}">${v}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;el.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[f]=b.dataset.v;render()};
+});
+$('#fBrand').onchange=e=>{st.brand=e.target.value;render()};
+$('#fPrice').oninput=e=>{st.max=+e.target.value;render()};
+$('#sort').onchange=e=>{st.sort=e.target.value;render()};
+$('#fQ').oninput=e=>{st.q=e.target.value.trim().toLowerCase();render()};
+$('#clear').onclick=()=>{Object.assign(st,{q:'',brand:'',cond:'',fuel:'',gear:'',max:400000});$('#fQ').value='';$('#fBrand').value='';$('#fPrice').value=400000;document.querySelectorAll('.chips').forEach(el=>{el.querySelectorAll('.chip').forEach((x,i)=>x.classList.toggle('on',!i))});render()};
+
+function render(){
+  $('#pvOut').textContent=st.max>=400000?'sem limite':R(st.max);
+  let l=cars.filter(c=>(!st.q||(c.brand+' '+c.model).toLowerCase().includes(st.q))&&(!st.brand||c.brand===st.brand)&&(!st.cond||c.cond===st.cond)&&(!st.fuel||c.fuel===st.fuel)&&(!st.gear||c.gear===st.gear)&&(st.max>=400000||c.price<=st.max));
+  const s=st.sort;
+  l.sort((a,b)=>s==='pa'?a.price-b.price:s==='pd'?b.price-a.price:s==='km'?a.km-b.km:b.year-a.year||a.id-b.id);
+  $('#cnt').textContent=l.length;
+  $('#grid').innerHTML=l.length?l.map(c=>`<article class="card">
+    <div class="ph"><img src="${c.img}" alt="${c.brand} ${c.model}" loading="lazy"><span class="tag${c.cond==='Novo'?' new':''}">${c.cond}</span>
+    <button class="fav${st.fav.has(c.id)?' on':''}" data-id="${c.id}" aria-label="Favoritar">${st.fav.has(c.id)?'★':'☆'}</button></div>
+    <div class="cb"><h4>${c.brand} ${c.model}</h4><div class="yr">${c.year} · ${c.city}</div>
+    <div class="spec"><span>Km: <b>${c.km?c.km.toLocaleString('pt-BR')+' km':'0 km'}</b></span><span>Motor: <b>${c.eng}</b></span><span>Combustível: <b>${c.fuel}</b></span><span>Câmbio: <b>${c.gear}</b></span></div>
+    <div class="pr"><strong>${R(c.price)}</strong><button class="btn" data-open="${c.id}">Ver detalhes</button></div></div></article>`).join('')
+    :'<div class="empty"><b>Nenhum veículo encontrado.</b><br>Ajuste os filtros ou limpe a busca para ver todo o estoque.</div>';
+}
+$('#grid').onclick=e=>{
+  const f=e.target.closest('.fav');if(f){const id=+f.dataset.id;st.fav.has(id)?st.fav.delete(id):st.fav.add(id);render();return}
+  const o=e.target.closest('[data-open]');if(o)openM(+o.dataset.open);
+};
+function openM(id){
+  const c=cars[id];
+  $('#mbox').innerHTML=`<img src="${c.img}" alt="${c.brand} ${c.model}"><div class="mi"><button class="x" aria-label="Fechar">×</button>
+  <h3>${c.brand} ${c.model}</h3><div style="color:var(--mut)">${c.year} · ${c.cond}</div>
+  <dl><dt>Quilometragem</dt><dd>${c.km?c.km.toLocaleString('pt-BR')+' km':'0 km'}</dd><dt>Motor</dt><dd>${c.eng}</dd><dt>Combustível</dt><dd>${c.fuel}</dd><dt>Câmbio</dt><dd>${c.gear}</dd><dt>Loja</dt><dd>${c.city}</dd></dl>
+  <strong style="font-size:30px;letter-spacing:-1px">${R(c.price)}</strong>
+  <p class="note">Catálogo ilustrativo: não é possível comprar ou reservar por este site.</p></div>`;
+  $('#modal').classList.add('open');
+}
+const closeM=()=>$('#modal').classList.remove('open');
+$('#modal').onclick=e=>{if(e.target.id==='modal'||e.target.closest('.x'))closeM()};
+document.onkeydown=e=>{if(e.key==='Escape')closeM()};
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.style.visibility='hidden'},true);
+render();
+</script>
+</body>
+</html>
